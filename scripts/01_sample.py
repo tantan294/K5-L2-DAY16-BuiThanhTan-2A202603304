@@ -1,4 +1,4 @@
-"""Bước 1 (Người 1): lấy mẫu từ BDD100K 100K val và tạo data_manifest.csv.
+"""Bước 1 Bùi Thanh Tân: lấy mẫu từ BDD100K 100K val và tạo data_manifest.csv.
 
 Chạy từ thư mục gốc của bài:
     python scripts/01_sample.py --src D:/archive

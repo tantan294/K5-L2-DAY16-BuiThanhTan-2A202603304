@@ -391,11 +391,11 @@ Các ảnh trong bảng này là những ca đã biết, chưa phải kết qu�
 
 | Vai trò | Thành viên | Phần đã làm |
 | --- | --- | --- |
-| Người 1: Dữ liệu và quyền | Bùi Thanh Tân | `scripts/01_sample.py`, `data_manifest.csv`, mục Dữ liệu và quyền sử dụng |
-| Người 2: Điều kiện và chỉ tiêu | TDHung | `work/image_conditions.csv`, `scripts/02_observations.py`, `evidence/quota.csv`, `evidence/observations.csv`, kế hoạch thu bù |
-| Người 3: Gộp bằng CLIP | Dương Trí Dũng | `scripts/03_group.py`, `work/clusters.csv`, `work/threshold_dev.csv`, mục Cài đặt và chạy lại |
-| Người 4: Kiểm cặp và phân tích lỗi | Bùi Sỹ Tùng | `scripts/04_review.py`, `evidence/pairs.csv`, mục Phân tích lỗi |
-| Người 5: Kết quả và tổng hợp | Nguyễn Khải Hưng | `scripts/05_results.py`, `submission.json`, mục Vấn đề, Đối chứng và kết quả, Demo, ghép README, cùng Người 4 chấm cặp |
+|  Dữ liệu và quyền | Bùi Thanh Tân | `scripts/01_sample.py`, `data_manifest.csv`, mục Dữ liệu và quyền sử dụng |
+|  Điều kiện và chỉ tiêu | TDHung | `work/image_conditions.csv`, `scripts/02_observations.py`, `evidence/quota.csv`, `evidence/observations.csv`, kế hoạch thu bù |
+|  Gộp bằng CLIP | Dương Trí Dũng | `scripts/03_group.py`, `work/clusters.csv`, `work/threshold_dev.csv`, mục Cài đặt và chạy lại |
+|  Kiểm cặp và phân tích lỗi | Bùi Sỹ Tùng | `scripts/04_review.py`, `evidence/pairs.csv`, mục Phân tích lỗi |
+| Kết quả và tổng hợp | Nguyễn Khải Hưng | `scripts/05_results.py`, `submission.json`, mục Vấn đề, Đối chứng và kết quả, Demo, ghép README, cùng Người 4 chấm cặp |
 
 **Thứ tự demo.**
 
@@ -407,4 +407,4 @@ Không chạy `03_group.py` khi demo trên máy khác máy Người 3, vì nó g
 
 **Ca sai để giải thích:** ca gộp sai `img-0017` và `img-0099` ở mục Phân tích lỗi.
 
-**Bước đã demo:** [CẦN ĐIỀN: bước nào đã demo, ai trình bày]
+**Bước đã demo:** Nhóm chưa demo

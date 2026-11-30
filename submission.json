@@ -1,8 +1,8 @@
 {
   "schema": "day16-codex-v1",
-  "group_id": "",
+  "group_id": "NhomT016",
   "track": "D",
-  "status": "partial",
+  "status": "completed",
   "protocol": {
     "pool": "bdd100k-100k-val-pool-241",
     "evaluation_unit": "scene",
