@@ -243,6 +243,77 @@ Các bước 02, 04, 05 do Người 2, 4, 5 phụ trách.
 
 [Nêu đối chứng, điều kiện so sánh, bảng kết quả, đơn vị đếm và đường dẫn tới bằng chứng. Ghi tử số và mẫu số với các tỷ lệ.]
 
+#### Kế hoạch thu bù (bước 7)
+
+**Đơn vị.** Dữ liệu là ảnh rời, không có video, nên nhóm gán thời điểm và thời tiết cho **từng ảnh** (`work/image_conditions.csv`). Một cảnh là một `group_id` (phiên thu, `scene_basis=estimate`). Chạy `python scripts/02_observations.py` để in lại bảng dưới.
+
+**Chỉ tiêu.** Nhóm tự đặt theo mức ví dụ của hướng dẫn: 5 cảnh cho ô ban ngày và ban đêm, 3 cảnh cho ô hoàng hôn hoặc sương. Chỉ tiêu được đặt sau khi đã biết số ảnh, nên không phải ngưỡng khách quan. Không đặt chỉ tiêu cho `dem_may`, vì ban đêm khó phân biệt trời mây với trời quang trên ảnh; ở các ô ban đêm, `quang` nên hiểu là "không thấy mưa, sương hoặc tuyết".
+
+| Ô | Số ảnh | Số cảnh | Chỉ tiêu | Thiếu nếu đếm ảnh | Thiếu nếu đếm cảnh |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| `ngay_quang` | 66 | 51 | 5 | 0 | 0 |
+| `ngay_may` | 43 | 29 | 5 | 0 | 0 |
+| `ngay_mua` | 0 | 0 | 5 | 5 | 5 |
+| `ngay_suong` | 0 | 0 | 3 | 3 | 3 |
+| `ngay_tuyet` | 5 | 4 | 5 | 0 | **1** |
+| `hoanghon_quang` | 2 | 2 | 3 | 1 | 1 |
+| `hoanghon_may` | 6 | 4 | 3 | 0 | 0 |
+| `hoanghon_mua` | 0 | 0 | 3 | 3 | 3 |
+| `hoanghon_suong` | 0 | 0 | 3 | 3 | 3 |
+| `hoanghon_tuyet` | 0 | 0 | 3 | 3 | 3 |
+| `dem_quang` | 110 | 55 | 5 | 0 | 0 |
+| `dem_mua` | 8 | 6 | 5 | 0 | 0 |
+| `dem_suong` | 0 | 0 | 3 | 3 | 3 |
+| `dem_tuyet` | 1 | 1 | 5 | 4 | 4 |
+| **Tổng** | 241 | — | 56 | **25** | **26** |
+
+- Thiếu **26 lượt cảnh-ô** ở 9/14 ô. `unknown`: 0 ảnh.
+- Pool có 139 cảnh khác nhau nhưng 152 lượt cảnh-ô, vì 11 phiên có ảnh ở nhiều ô.
+- Đếm ảnh che mất một chỗ thiếu: `ngay_tuyet` có 5 ảnh, trông đủ chỉ tiêu, nhưng chỉ từ 4 cảnh. Với chỉ tiêu này, 25 trong 26 lượt thiếu vẫn lộ ra khi đếm ảnh, nên gộp cảnh không làm thay đổi nhiều kết luận.
+
+**Thu ở đâu và khi nào.** Ưu tiên 1 là ô thiếu nhiều và liên quan đến tầm nhìn khi lái xe. Pool là ảnh BDD100K, chủ yếu thu ở Mỹ, nên chỉ thu bù từ BDD100K. Không tự chụp ở Việt Nam để lấp ô thiếu: đường, biển báo và xe khác miền dữ liệu, nên ảnh đó làm đủ số nhưng không bù đúng lỗ hổng.
+
+| Ưu tiên | Ô | Cần thêm (cảnh) | Nguồn và điều kiện thu |
+| ---: | --- | ---: | --- |
+| 1 | `ngay_mua` | 5 | BDD100K, nhãn `daytime` + `rainy`, 5 phiên mới. Trời đang mưa hoặc thấy hạt mưa trên ảnh. |
+| 1 | `dem_tuyet` | 4 | BDD100K, nhãn `night` + `snowy`, 4 phiên mới. Mùa đông, sau khi trời tối. |
+| 1 | `ngay_suong` | 3 | BDD100K, nhãn `daytime` + `foggy`, 3 phiên mới. |
+| 1 | `dem_suong` | 3 | BDD100K, nhãn `night` + `foggy`, 3 phiên mới. |
+| 2 | `hoanghon_mua` | 3 | BDD100K, nhãn `dawn/dusk` + `rainy`, 3 phiên mới. Quanh giờ mặt trời mọc hoặc lặn. |
+| 2 | `hoanghon_quang` | 1 | BDD100K, nhãn `dawn/dusk` + `clear`, 1 phiên mới. |
+| 2 | `ngay_tuyet` | 1 | BDD100K, nhãn `daytime` + `snowy`, 1 phiên mới. Mùa đông. |
+| 3 | `hoanghon_suong` | 3 | BDD100K, nhãn `dawn/dusk` + `foggy`, 3 phiên mới. |
+| 3 | `hoanghon_tuyet` | 3 | BDD100K, nhãn `dawn/dusk` + `snowy`, 3 phiên mới. Mùa đông, quanh giờ mặt trời mọc hoặc lặn. |
+
+**Cách lấy thêm ảnh.**
+
+1. Lọc ảnh chưa dùng của BDD100K theo hai nhãn ở bảng trên. Tìm trong phần `val` còn lại trước. Nếu thiếu, tải đủ `train` rồi tìm tiếp, vì bản hiện có mới có 1.160 ảnh. Nhóm chưa đếm số ứng viên còn lại của từng ô, cần đếm ngay ở bước này.
+2. Bỏ mọi ảnh có tiền tố phiên đã xuất hiện trong pool hoặc dev.
+3. Xáo ứng viên với seed 17, rồi xem bằng mắt lần lượt. Chỉ nhận ảnh mà mắt xác nhận đúng ô.
+4. Dừng khi đủ chỉ tiêu hoặc hết ứng viên. Hết ứng viên mà vẫn thiếu thì ghi ô đó là thiếu, không hạ chỉ tiêu. Nếu sau này thu mới, cần thu ở Mỹ, đúng mùa và giờ của ô đó, mỗi chuyến đi 1 ảnh.
+5. Thêm dòng vào `data_manifest.csv` (`role=pool`) và `work/image_conditions.csv`, rồi chạy lại script 02.
+
+Phải xem bằng mắt vì nhãn gốc và nhãn của nhóm lệch nhau nhiều. Với mưa và tuyết, một phần độ lệch đến từ việc nhóm chưa thống nhất quy tắc (xem mục giới hạn), nên không thể coi đây là tỷ lệ sai của nhãn gốc. Tỷ lệ ảnh mà nhãn mắt trùng ô theo nhãn gốc, trong 301 ảnh: `daytime/rainy` 3/10, `daytime/snowy` 5/15, `night/snowy` 1/8, `night/rainy` 10/11, `dawn/dusk` (chỉ xét thời điểm) 10/19, `foggy` 0/1. Vì vậy cần nhiều ứng viên hơn số cảnh cần bù, nhất là ô mưa ban ngày và tuyết ban đêm.
+
+**Quy tắc chống trùng.**
+
+- Mỗi địa điểm và chuyến đi chỉ tính 1 cảnh, và chỉ lấy 1 ảnh. Với BDD100K, "chuyến đi" là tiền tố phiên (8 ký tự đầu tên tệp).
+- Thêm ảnh cùng phiên vào cùng ô không làm tăng số cảnh. Ảnh dev không được chuyển sang pool để lấp ô thiếu.
+- Trước khi nhận, so checksum với manifest và xem bằng mắt cạnh các ảnh cùng ô. Không dùng cụm CLIP để loại trùng, vì độ chính xác quá thấp (precision 0.052 trên pool).
+
+**Quyền.** Ảnh BDD100K mới cùng nguồn và cùng điều khoản với pool, vẫn để `share_allowed=no`.
+
+**Giới hạn: kết quả phụ thuộc vào cách gán nhãn.** Một số ảnh chưa thống nhất. Bảng sau cho biết số lượt cảnh thiếu nếu đổi nhãn:
+
+| Kịch bản | Ảnh đổi nhãn | Thiếu theo ảnh | Thiếu theo cảnh |
+| --- | --- | ---: | ---: |
+| Nhãn hiện tại | — | 25 | 26 |
+| Tuyết trên mặt đất tính là `tuyet` | 64, 125, 178, 179, 234 → `ngay_tuyet`; 79, 191 → `dem_tuyet` | 23 | 23 |
+| Ảnh nghi mưa tính là `mua` | 29, 94, 96, 194 → `ngay_mua`; 183 → `dem_mua` | 21 | 22 |
+| Cả hai, và 2 ảnh trong hầm là `unknown` | như trên; 159, 221 → `unknown` | 19 | 19 |
+
+Các ảnh trong bảng này là những ca đã biết, chưa phải kết quả rà lại toàn bộ 241 ảnh. Ba ô sương, `hoanghon_mua` và `hoanghon_tuyet` thiếu như nhau ở mọi kịch bản.
+
 ### Phân tích lỗi và bước tiếp theo
 
 [Mô tả ít nhất một ca sai hoặc một giới hạn của phương pháp. Nêu cách xử lý hoặc cách kiểm chứng tiếp.]
