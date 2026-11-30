@@ -1,0 +1,302 @@
+sample_id,role,group_id,source_item_id,timeofday,weather,scene
+img-0001,pool,bbc46835,bbc46835-58ccfd96.jpg,daytime,partly cloudy,residential
+img-0002,pool,b9152ae2,b9152ae2-21189b28.jpg,night,clear,city street
+img-0003,pool,c84744c1,c84744c1-4307c1e2.jpg,dawn/dusk,overcast,gas stations
+img-0004,pool,c488f6a3,c488f6a3-cffdf85a.jpg,daytime,overcast,highway
+img-0005,pool,be791a81,be791a81-a6b53fef.jpg,daytime,overcast,highway
+img-0006,pool,c1d7db26,c1d7db26-99ee3075.jpg,night,clear,highway
+img-0007,pool,c210f326,c210f326-88ad92d0.jpg,daytime,undefined,city street
+img-0008,pool,ba9f6c98,ba9f6c98-2a75a096.jpg,daytime,clear,highway
+img-0009,pool,ba9f6c98,ba9f6c98-c7216bf4.jpg,daytime,clear,residential
+img-0010,pool,bc9df0ab,bc9df0ab-6113c685.jpg,dawn/dusk,clear,city street
+img-0011,pool,bc9df0ab,bc9df0ab-9ab2350c.jpg,daytime,partly cloudy,residential
+img-0012,pool,c63800c9,c63800c9-ebf059d1.jpg,dawn/dusk,overcast,city street
+img-0013,pool,b99b108b,b99b108b-4422b287.jpg,night,rainy,city street
+img-0014,pool,bb576239,bb576239-017d1d62.jpg,night,clear,city street
+img-0015,pool,c2e3fe05,c2e3fe05-6c12de55.jpg,night,snowy,city street
+img-0016,pool,c2e3fe05,c2e3fe05-7a8ce431.jpg,night,undefined,city street
+img-0017,pool,c2e3fe05,c2e3fe05-fa312f4d.jpg,night,snowy,city street
+img-0018,pool,c7eab2ff,c7eab2ff-1292c919.jpg,night,clear,highway
+img-0019,pool,c7eab2ff,c7eab2ff-29602d7b.jpg,night,clear,highway
+img-0020,pool,c7eab2ff,c7eab2ff-34e0497b.jpg,night,clear,highway
+img-0021,pool,c7eab2ff,c7eab2ff-65610875.jpg,night,clear,highway
+img-0022,pool,c7eab2ff,c7eab2ff-8737167f.jpg,night,clear,city street
+img-0023,pool,c7eab2ff,c7eab2ff-8cf91286.jpg,night,clear,highway
+img-0024,pool,c7eab2ff,c7eab2ff-94d03413.jpg,night,clear,city street
+img-0025,pool,c7eab2ff,c7eab2ff-d02c0a19.jpg,night,clear,city street
+img-0026,pool,c7eab2ff,c7eab2ff-fad5c867.jpg,night,clear,city street
+img-0027,pool,bd2dfe52,bd2dfe52-a557f832.jpg,dawn/dusk,clear,city street
+img-0028,pool,b4599849,b4599849-8379f0de.jpg,dawn/dusk,clear,city street
+img-0029,pool,c6a5ec44,c6a5ec44-26ea8514.jpg,daytime,rainy,residential
+img-0030,pool,c6a5ec44,c6a5ec44-7b0e5542.jpg,daytime,foggy,highway
+img-0031,pool,be8bceff,be8bceff-efda56f8.jpg,night,clear,highway
+img-0032,pool,c8b0bab6,c8b0bab6-04d79fe4.jpg,night,clear,city street
+img-0033,pool,c8b0bab6,c8b0bab6-1032cf1e.jpg,night,clear,city street
+img-0034,pool,c8b0bab6,c8b0bab6-2f0f5619.jpg,night,clear,highway
+img-0035,pool,c8b0bab6,c8b0bab6-60153935.jpg,night,clear,city street
+img-0036,pool,bd8e0b69,bd8e0b69-64d450fe.jpg,daytime,overcast,city street
+img-0037,pool,c1557ff7,c1557ff7-0103f652.jpg,night,clear,city street
+img-0038,pool,bdbdc4df,bdbdc4df-2f7a140d.jpg,daytime,snowy,city street
+img-0039,pool,bdbdc4df,bdbdc4df-8b2c5f23.jpg,daytime,snowy,city street
+img-0040,pool,c1c6903c,c1c6903c-922c5fce.jpg,daytime,clear,highway
+img-0041,pool,c39ad1d8,c39ad1d8-0993aef9.jpg,night,clear,city street
+img-0042,pool,c153a7d6,c153a7d6-902f591d.jpg,daytime,clear,residential
+img-0043,pool,c1b93aa0,c1b93aa0-3f3c05a3.jpg,night,rainy,city street
+img-0044,pool,c1b93aa0,c1b93aa0-cba79a5f.jpg,night,rainy,city street
+img-0045,pool,ca1b5c7f,ca1b5c7f-2ef9c22a.jpg,night,rainy,city street
+img-0046,pool,ba467364,ba467364-d5d97e59.jpg,daytime,overcast,highway
+img-0047,pool,b754a2e4,b754a2e4-8785a25d.jpg,daytime,partly cloudy,city street
+img-0048,pool,c994e726,c994e726-55ae7597.jpg,night,clear,city street
+img-0049,pool,c994e726,c994e726-d8b6115b.jpg,night,clear,residential
+img-0050,pool,c4c4db55,c4c4db55-82c87232.jpg,daytime,clear,city street
+img-0051,pool,b4c195ae,b4c195ae-4dfb18d9.jpg,daytime,clear,city street
+img-0052,pool,c1f74dbc,c1f74dbc-21fc10db.jpg,night,clear,highway
+img-0053,pool,c1f74dbc,c1f74dbc-457b1a3a.jpg,night,clear,highway
+img-0054,pool,c1f74dbc,c1f74dbc-af3b1aa4.jpg,night,clear,highway
+img-0055,pool,c1f74dbc,c1f74dbc-c774031f.jpg,night,clear,highway
+img-0056,pool,c72d0482,c72d0482-3ae5270e.jpg,night,snowy,city street
+img-0057,pool,c72d0482,c72d0482-c226185a.jpg,night,snowy,city street
+img-0058,pool,bfd74a4a,bfd74a4a-94602dce.jpg,dawn/dusk,overcast,highway
+img-0059,pool,b45d3222,b45d3222-6a6544e2.jpg,night,clear,residential
+img-0060,pool,c2a6b1c9,c2a6b1c9-c45dc6e2.jpg,daytime,clear,city street
+img-0061,pool,c2a6b1c9,c2a6b1c9-ce009635.jpg,daytime,clear,highway
+img-0062,pool,c2a6b1c9,c2a6b1c9-dd645325.jpg,daytime,clear,highway
+img-0063,pool,c723ad21,c723ad21-efed33e5.jpg,daytime,overcast,highway
+img-0064,pool,c4a2accd,c4a2accd-bd3e878a.jpg,daytime,snowy,city street
+img-0065,pool,bac25f5a,bac25f5a-af4fd9fd.jpg,daytime,clear,city street
+img-0066,pool,c769da9c,c769da9c-f1ad8284.jpg,dawn/dusk,clear,city street
+img-0067,pool,c7648772,c7648772-2a35b63f.jpg,night,clear,city street
+img-0068,pool,c7648772,c7648772-50f60421.jpg,night,clear,city street
+img-0069,pool,c7648772,c7648772-cbd18adf.jpg,night,clear,city street
+img-0070,pool,c7648772,c7648772-e661b276.jpg,night,clear,highway
+img-0071,pool,c7648772,c7648772-ed0b23ab.jpg,night,clear,city street
+img-0072,pool,c7648772,c7648772-fc04b1c3.jpg,night,clear,city street
+img-0073,pool,c4dbd719,c4dbd719-1d98586e.jpg,night,undefined,highway
+img-0074,pool,c4dbd719,c4dbd719-26df8369.jpg,daytime,partly cloudy,city street
+img-0075,pool,c4dbd719,c4dbd719-db521513.jpg,daytime,partly cloudy,city street
+img-0076,pool,ca0eb18c,ca0eb18c-165a3cc9.jpg,night,clear,highway
+img-0077,pool,ca0eb18c,ca0eb18c-772780e0.jpg,night,clear,highway
+img-0078,pool,ca0eb18c,ca0eb18c-907cd101.jpg,night,clear,highway
+img-0079,pool,ca0eb18c,ca0eb18c-b0e6fe6c.jpg,night,snowy,residential
+img-0080,pool,bb99a578,bb99a578-c060f56f.jpg,daytime,overcast,city street
+img-0081,pool,c9a270fa,c9a270fa-dddd15ff.jpg,night,clear,highway
+img-0082,pool,c6e6f87c,c6e6f87c-6b32379a.jpg,night,clear,city street
+img-0083,pool,c6e6f87c,c6e6f87c-814bdcee.jpg,night,clear,city street
+img-0084,pool,b1e2346e,b1e2346e-c5f98707.jpg,night,clear,highway
+img-0085,pool,c74f02dd,c74f02dd-34e50eab.jpg,night,clear,city street
+img-0086,pool,b9ed9a4e,b9ed9a4e-4f2897e5.jpg,daytime,partly cloudy,residential
+img-0087,pool,bcd53258,bcd53258-8754ded0.jpg,daytime,rainy,residential
+img-0088,pool,bf10e8c4,bf10e8c4-9122dd20.jpg,daytime,overcast,city street
+img-0089,pool,c2a9ed1d,c2a9ed1d-3468f926.jpg,daytime,undefined,city street
+img-0090,pool,b6673f98,b6673f98-1e13354a.jpg,daytime,clear,highway
+img-0091,pool,b6673f98,b6673f98-662b331b.jpg,daytime,partly cloudy,highway
+img-0092,pool,b6673f98,b6673f98-d6661115.jpg,daytime,partly cloudy,city street
+img-0093,pool,bf03faea,bf03faea-d6b6f567.jpg,daytime,snowy,highway
+img-0094,pool,c0d678b8,c0d678b8-de457e55.jpg,daytime,rainy,highway
+img-0095,pool,b5a8594c,b5a8594c-049fa1ef.jpg,night,clear,city street
+img-0096,pool,c27e5a2b,c27e5a2b-ecd48437.jpg,daytime,rainy,city street
+img-0097,pool,b6b7800d,b6b7800d-bdecc6bc.jpg,night,clear,city street
+img-0098,pool,b7789d1a,b7789d1a-353aa20d.jpg,daytime,overcast,city street
+img-0099,pool,b7789d1a,b7789d1a-92fe7627.jpg,daytime,undefined,city street
+img-0100,pool,c4436054,c4436054-23e266f5.jpg,daytime,overcast,city street
+img-0101,pool,c4436054,c4436054-434051b8.jpg,daytime,undefined,city street
+img-0102,pool,c4436054,c4436054-c0d83d61.jpg,daytime,overcast,residential
+img-0103,pool,c4436054,c4436054-d3c3dccf.jpg,daytime,undefined,city street
+img-0104,pool,c198d362,c198d362-608f78ff.jpg,daytime,overcast,residential
+img-0105,pool,b2b32394,b2b32394-e46669cb.jpg,daytime,overcast,highway
+img-0106,pool,c1807c66,c1807c66-2813073f.jpg,night,clear,city street
+img-0107,pool,bc63cae9,bc63cae9-0690f6dc.jpg,daytime,overcast,residential
+img-0108,pool,bc63cae9,bc63cae9-937f8e06.jpg,daytime,undefined,city street
+img-0109,pool,bc63cae9,bc63cae9-e06137d7.jpg,daytime,undefined,residential
+img-0110,pool,bef3c0bd,bef3c0bd-5e448793.jpg,night,clear,highway
+img-0111,pool,c664605e,c664605e-3e933e30.jpg,daytime,overcast,residential
+img-0112,pool,c664605e,c664605e-44460227.jpg,daytime,clear,residential
+img-0113,pool,c664605e,c664605e-abd72a76.jpg,daytime,clear,residential
+img-0114,pool,c9557697,c9557697-363a490d.jpg,night,clear,highway
+img-0115,pool,c9557697,c9557697-64dfbc0f.jpg,night,clear,city street
+img-0116,pool,c9557697,c9557697-86314e9b.jpg,night,clear,city street
+img-0117,pool,c9557697,c9557697-8a2ab930.jpg,night,clear,city street
+img-0118,pool,c9557697,c9557697-a50c7ba4.jpg,night,clear,highway
+img-0119,pool,c9557697,c9557697-e1fc666a.jpg,night,clear,city street
+img-0120,pool,c82f8a1c,c82f8a1c-8c0ee303.jpg,night,rainy,city street
+img-0121,pool,c82f8a1c,c82f8a1c-dd1020b6.jpg,night,rainy,city street
+img-0122,pool,b620fed9,b620fed9-6d88be73.jpg,daytime,undefined,city street
+img-0123,pool,c9de245d,c9de245d-d0bf2816.jpg,daytime,clear,highway
+img-0124,pool,b4ee5320,b4ee5320-cb16ec42.jpg,night,clear,residential
+img-0125,pool,b86f9b95,b86f9b95-e4651840.jpg,daytime,rainy,highway
+img-0126,pool,b2bdb7b6,b2bdb7b6-041bebc9.jpg,daytime,undefined,highway
+img-0127,pool,b2bdb7b6,b2bdb7b6-137acb11.jpg,dawn/dusk,clear,city street
+img-0128,pool,b2bdb7b6,b2bdb7b6-3e75222e.jpg,daytime,partly cloudy,residential
+img-0129,pool,b2bdb7b6,b2bdb7b6-602437cb.jpg,dawn/dusk,partly cloudy,highway
+img-0130,pool,b2bdb7b6,b2bdb7b6-d34fab57.jpg,daytime,undefined,city street
+img-0131,pool,b25aac57,b25aac57-705d50ad.jpg,night,clear,highway
+img-0132,pool,bfa05832,bfa05832-d5061cc3.jpg,daytime,clear,residential
+img-0133,pool,b39dd7ca,b39dd7ca-a740454f.jpg,daytime,undefined,undefined
+img-0134,pool,bf761516,bf761516-f03a434a.jpg,night,clear,city street
+img-0135,pool,c7ec3b49,c7ec3b49-2dea9747.jpg,daytime,clear,residential
+img-0136,pool,c4d023f4,c4d023f4-27b83fe1.jpg,night,clear,city street
+img-0137,pool,b71d7574,b71d7574-015d9d5d.jpg,daytime,overcast,highway
+img-0138,pool,b71d7574,b71d7574-2af6ba2d.jpg,daytime,overcast,highway
+img-0139,pool,b71d7574,b71d7574-92c4aeba.jpg,daytime,partly cloudy,city street
+img-0140,pool,b71d7574,b71d7574-c6113b75.jpg,dawn/dusk,overcast,highway
+img-0141,pool,b71d7574,b71d7574-e6bc43e9.jpg,daytime,undefined,city street
+img-0142,pool,c6da9a5f,c6da9a5f-4f00039a.jpg,daytime,partly cloudy,highway
+img-0143,pool,b2675b13,b2675b13-d04e4a76.jpg,night,clear,city street
+img-0144,pool,c343e9dc,c343e9dc-ce6e03ef.jpg,daytime,undefined,residential
+img-0145,pool,c343e9dc,c343e9dc-f2dcbc21.jpg,daytime,partly cloudy,residential
+img-0146,pool,c76a5f2c,c76a5f2c-7efa0cc3.jpg,night,clear,city street
+img-0147,pool,c89fc3e2,c89fc3e2-aaab0dfb.jpg,daytime,clear,city street
+img-0148,pool,c9123546,c9123546-b647e40f.jpg,daytime,partly cloudy,city street
+img-0149,pool,bcf55067,bcf55067-920ad457.jpg,daytime,clear,residential
+img-0150,pool,bcf55067,bcf55067-c58fe85b.jpg,night,clear,city street
+img-0151,pool,c2753ce8,c2753ce8-bef4b9d4.jpg,night,clear,highway
+img-0152,pool,c7eddd1b,c7eddd1b-73993ae6.jpg,night,clear,city street
+img-0153,pool,b5f9cb1e,b5f9cb1e-c84e2ce9.jpg,daytime,clear,residential
+img-0154,pool,c74c11fc,c74c11fc-1f6d4cb3.jpg,night,clear,highway
+img-0155,pool,c74c11fc,c74c11fc-3d608bfa.jpg,night,clear,residential
+img-0156,pool,c74c11fc,c74c11fc-50025b5d.jpg,night,clear,highway
+img-0157,pool,c74c11fc,c74c11fc-dd542383.jpg,night,clear,city street
+img-0158,pool,c74c11fc,c74c11fc-f93447f7.jpg,night,clear,highway
+img-0159,pool,c602b3c5,c602b3c5-0bba271b.jpg,undefined,undefined,tunnel
+img-0160,pool,c602b3c5,c602b3c5-8f9a3aef.jpg,night,clear,highway
+img-0161,pool,b9baae14,b9baae14-474c5be2.jpg,daytime,overcast,city street
+img-0162,pool,c18c0928,c18c0928-a28a4f94.jpg,daytime,partly cloudy,city street
+img-0163,pool,ba528af9,ba528af9-121c1347.jpg,daytime,clear,city street
+img-0164,pool,b8ca6c5d,b8ca6c5d-22de751a.jpg,daytime,clear,city street
+img-0165,pool,c42cd95d,c42cd95d-d4b78e2d.jpg,night,clear,city street
+img-0166,pool,b8e2eae6,b8e2eae6-9b3f3a2f.jpg,daytime,clear,highway
+img-0167,pool,fe1d74f0,fe1d74f0-5cdc4057.jpg,daytime,clear,city street
+img-0168,pool,fe1d74f0,fe1d74f0-6969bdb5.jpg,night,clear,city street
+img-0169,pool,c23770f3,c23770f3-1b29a7b7.jpg,night,clear,city street
+img-0170,pool,c5b64f27,c5b64f27-53710b20.jpg,night,clear,parking lot
+img-0171,pool,c5b64f27,c5b64f27-b5bd4388.jpg,night,clear,highway
+img-0172,pool,c5b64f27,c5b64f27-fc829e64.jpg,night,clear,highway
+img-0173,pool,baa88157,baa88157-4026332f.jpg,night,snowy,residential
+img-0174,pool,bdb90975,bdb90975-a729ef7b.jpg,night,clear,residential
+img-0175,pool,b5183558,b5183558-782ad31c.jpg,daytime,partly cloudy,highway
+img-0176,pool,b6e264cf,b6e264cf-d2600371.jpg,daytime,clear,residential
+img-0177,pool,bf4af26f,bf4af26f-12121f1d.jpg,daytime,snowy,city street
+img-0178,pool,bf4af26f,bf4af26f-3304199e.jpg,daytime,snowy,highway
+img-0179,pool,bf4af26f,bf4af26f-44beba25.jpg,daytime,snowy,city street
+img-0180,pool,b792daf1,b792daf1-52513869.jpg,daytime,clear,city street
+img-0181,pool,b792daf1,b792daf1-e95167d2.jpg,dawn/dusk,clear,city street
+img-0182,pool,c1fbed4d,c1fbed4d-18be096c.jpg,daytime,partly cloudy,residential
+img-0183,pool,b953ef60,b953ef60-6c2cb9a1.jpg,night,rainy,highway
+img-0184,pool,bff76a29,bff76a29-d83cd75e.jpg,daytime,partly cloudy,highway
+img-0185,pool,c676514a,c676514a-1f48a274.jpg,night,clear,highway
+img-0186,pool,c676514a,c676514a-85a373fc.jpg,night,clear,city street
+img-0187,pool,c676514a,c676514a-8b4d18b7.jpg,night,undefined,city street
+img-0188,pool,c676514a,c676514a-c538c5ba.jpg,night,clear,highway
+img-0189,pool,c676514a,c676514a-f5d635ae.jpg,night,clear,highway
+img-0190,pool,bc8cb926,bc8cb926-c12df6cb.jpg,daytime,snowy,city street
+img-0191,pool,bbd20d96,bbd20d96-3f8c363a.jpg,night,snowy,city street
+img-0192,pool,bb185003,bb185003-ebc11af9.jpg,night,clear,city street
+img-0193,pool,c90ff73f,c90ff73f-d76cc0c4.jpg,night,rainy,city street
+img-0194,pool,c2e294a9,c2e294a9-07a2a060.jpg,daytime,rainy,city street
+img-0195,pool,c2e294a9,c2e294a9-8b108774.jpg,daytime,overcast,residential
+img-0196,pool,c2e294a9,c2e294a9-93e364f0.jpg,daytime,overcast,city street
+img-0197,pool,c2e294a9,c2e294a9-cd5c3b02.jpg,daytime,overcast,residential
+img-0198,pool,bf9881e4,bf9881e4-9f1bb471.jpg,daytime,overcast,city street
+img-0199,pool,bf9881e4,bf9881e4-ade54a94.jpg,daytime,undefined,city street
+img-0200,pool,b35c8e3d,b35c8e3d-439b1b23.jpg,night,clear,highway
+img-0201,pool,b35c8e3d,b35c8e3d-bc2c104b.jpg,night,clear,city street
+img-0202,pool,b35c8e3d,b35c8e3d-f985138a.jpg,night,clear,city street
+img-0203,pool,b9e2c847,b9e2c847-48127b39.jpg,night,clear,city street
+img-0204,pool,c0756468,c0756468-c4fd9382.jpg,night,clear,city street
+img-0205,pool,b75bda07,b75bda07-d83a04eb.jpg,daytime,overcast,city street
+img-0206,pool,b5047c50,b5047c50-e1facff6.jpg,daytime,undefined,city street
+img-0207,pool,c96e6559,c96e6559-2b1401da.jpg,night,clear,highway
+img-0208,pool,b6fae313,b6fae313-657598b1.jpg,daytime,partly cloudy,highway
+img-0209,pool,c20b3a6a,c20b3a6a-c51292e2.jpg,night,clear,city street
+img-0210,pool,b683c5c9,b683c5c9-94747d74.jpg,night,clear,city street
+img-0211,pool,c61c91ec,c61c91ec-1c678f63.jpg,daytime,overcast,city street
+img-0212,pool,c1f35f18,c1f35f18-1bf0a037.jpg,night,clear,city street
+img-0213,pool,c1f35f18,c1f35f18-3c5f84a8.jpg,night,clear,city street
+img-0214,pool,c1f35f18,c1f35f18-3c7d204b.jpg,night,clear,city street
+img-0215,pool,c1f35f18,c1f35f18-419afa5e.jpg,night,clear,city street
+img-0216,pool,c1f35f18,c1f35f18-546dd038.jpg,night,clear,highway
+img-0217,pool,c1f35f18,c1f35f18-96ab408e.jpg,night,clear,highway
+img-0218,pool,c1f35f18,c1f35f18-a26ccd71.jpg,night,clear,highway
+img-0219,pool,c1f35f18,c1f35f18-b529c043.jpg,dawn/dusk,clear,city street
+img-0220,pool,c1f35f18,c1f35f18-b78de93e.jpg,night,clear,city street
+img-0221,pool,c1f35f18,c1f35f18-bfad084b.jpg,undefined,undefined,highway
+img-0222,pool,c1f35f18,c1f35f18-cc6a82e9.jpg,night,clear,highway
+img-0223,pool,bf4b0c94,bf4b0c94-a416bc37.jpg,night,rainy,city street
+img-0224,pool,ba31ed47,ba31ed47-117c074b.jpg,daytime,clear,city street
+img-0225,pool,bd7ccf83,bd7ccf83-18bccb70.jpg,night,clear,highway
+img-0226,pool,c579ded4,c579ded4-2bdbcd45.jpg,daytime,clear,highway
+img-0227,pool,b4284bbe,b4284bbe-1905abe0.jpg,daytime,clear,city street
+img-0228,pool,c20aa83a,c20aa83a-0646a7d3.jpg,night,clear,highway
+img-0229,pool,b855a117,b855a117-5b67fec3.jpg,dawn/dusk,partly cloudy,city street
+img-0230,pool,bb9071ac,bb9071ac-46abc696.jpg,daytime,clear,city street
+img-0231,pool,bb9071ac,bb9071ac-4a15cb23.jpg,daytime,snowy,residential
+img-0232,pool,bb9071ac,bb9071ac-4b105539.jpg,daytime,clear,highway
+img-0233,pool,bb9071ac,bb9071ac-4ee8ed8c.jpg,daytime,clear,city street
+img-0234,pool,bb9071ac,bb9071ac-6b111ce9.jpg,daytime,snowy,city street
+img-0235,pool,bb9071ac,bb9071ac-8e2bc8fe.jpg,daytime,clear,highway
+img-0236,pool,bb9071ac,bb9071ac-9f4af9b1.jpg,daytime,clear,highway
+img-0237,pool,bb9071ac,bb9071ac-eb6e330c.jpg,daytime,clear,city street
+img-0238,pool,c25d979a,c25d979a-020521ba.jpg,night,clear,city street
+img-0239,pool,c25d979a,c25d979a-8467d479.jpg,night,clear,city street
+img-0240,pool,c23551ce,c23551ce-34508f75.jpg,daytime,undefined,residential
+img-0241,pool,c23551ce,c23551ce-6007b75e.jpg,daytime,partly cloudy,highway
+img-0242,dev,b7ba2ed7,b7ba2ed7-7f381040.jpg,night,overcast,residential
+img-0243,dev,b421c89a,b421c89a-c7cdebb4.jpg,dawn/dusk,clear,highway
+img-0244,dev,c038cdca,c038cdca-4df5e979.jpg,daytime,rainy,highway
+img-0245,dev,b75cb43c,b75cb43c-159062d9.jpg,night,clear,city street
+img-0246,dev,c3ce46d8,c3ce46d8-9ca61ff7.jpg,night,clear,city street
+img-0247,dev,c77bc56d,c77bc56d-0c0356ff.jpg,daytime,partly cloudy,residential
+img-0248,dev,c77bc56d,c77bc56d-491f85ad.jpg,dawn/dusk,partly cloudy,residential
+img-0249,dev,b85eb331,b85eb331-920d81fe.jpg,daytime,clear,highway
+img-0250,dev,c56d9ab9,c56d9ab9-fd988840.jpg,daytime,overcast,city street
+img-0251,dev,b2a0dbe8,b2a0dbe8-85f1894e.jpg,night,clear,city street
+img-0252,dev,c37c2977,c37c2977-45e57cc0.jpg,night,clear,highway
+img-0253,dev,c37c2977,c37c2977-dfcf5b8a.jpg,night,clear,highway
+img-0254,dev,c37c2977,c37c2977-f11fb4a5.jpg,night,clear,city street
+img-0255,dev,be37b92a,be37b92a-4873e7e0.jpg,daytime,undefined,residential
+img-0256,dev,c2cf05b9,c2cf05b9-112623fd.jpg,daytime,overcast,city street
+img-0257,dev,c2cf05b9,c2cf05b9-a796747a.jpg,daytime,undefined,city street
+img-0258,dev,bc66304a,bc66304a-d6caaab5.jpg,night,clear,city street
+img-0259,dev,b836b14a,b836b14a-fb13c905.jpg,daytime,rainy,city street
+img-0260,dev,c12ce21f,c12ce21f-6f6ecfa7.jpg,daytime,clear,city street
+img-0261,dev,b80fb9b6,b80fb9b6-b12f0c90.jpg,daytime,rainy,highway
+img-0262,dev,bb310e6e,bb310e6e-bf25b98d.jpg,daytime,rainy,residential
+img-0263,dev,c1797ffb,c1797ffb-1f4c2bc1.jpg,night,clear,city street
+img-0264,dev,c1797ffb,c1797ffb-4afdb9c9.jpg,night,clear,city street
+img-0265,dev,c1797ffb,c1797ffb-50a40199.jpg,night,clear,city street
+img-0266,dev,c1797ffb,c1797ffb-633a7ed8.jpg,night,snowy,highway
+img-0267,dev,c1797ffb,c1797ffb-df92d709.jpg,night,clear,highway
+img-0268,dev,c1797ffb,c1797ffb-e25c45e4.jpg,night,clear,residential
+img-0269,dev,c7123e22,c7123e22-f72e03fb.jpg,night,clear,highway
+img-0270,dev,bf1f6e6e,bf1f6e6e-3e47c0f7.jpg,night,clear,city street
+img-0271,dev,bf1f6e6e,bf1f6e6e-56f03a2b.jpg,night,clear,city street
+img-0272,dev,ba4e5982,ba4e5982-c64a8dfa.jpg,daytime,snowy,city street
+img-0273,dev,c0dbd924,c0dbd924-da3f8c08.jpg,night,clear,city street
+img-0274,dev,bf7f097a,bf7f097a-2fcff02a.jpg,daytime,clear,residential
+img-0275,dev,c0f4e96b,c0f4e96b-3fa1961a.jpg,daytime,clear,residential
+img-0276,dev,b87e8d90,b87e8d90-a0917f70.jpg,daytime,overcast,city street
+img-0277,dev,c45e9809,c45e9809-f95fd1e2.jpg,daytime,overcast,highway
+img-0278,dev,c0f1a2f9,c0f1a2f9-0e16bcb7.jpg,daytime,undefined,city street
+img-0279,dev,c0f1a2f9,c0f1a2f9-1476c2ee.jpg,daytime,snowy,highway
+img-0280,dev,c0f1a2f9,c0f1a2f9-6b09c60a.jpg,daytime,clear,city street
+img-0281,dev,c0f1a2f9,c0f1a2f9-8928361a.jpg,daytime,undefined,city street
+img-0282,dev,c0f1a2f9,c0f1a2f9-d0b67ce6.jpg,daytime,snowy,residential
+img-0283,dev,c0f1a2f9,c0f1a2f9-df251b35.jpg,dawn/dusk,clear,highway
+img-0284,dev,b2d502aa,b2d502aa-64d3e228.jpg,night,clear,city street
+img-0285,dev,b2d502aa,b2d502aa-ef17ffbd.jpg,night,clear,city street
+img-0286,dev,b2d502aa,b2d502aa-f0b28e3e.jpg,dawn/dusk,overcast,city street
+img-0287,dev,b2d502aa,b2d502aa-f8382905.jpg,dawn/dusk,clear,city street
+img-0288,dev,b2d502aa,b2d502aa-f9141409.jpg,night,clear,city street
+img-0289,dev,bade898f,bade898f-11350592.jpg,daytime,clear,city street
+img-0290,dev,b981e7e3,b981e7e3-4ccaf6b5.jpg,daytime,snowy,residential
+img-0291,dev,b981e7e3,b981e7e3-958b5ba2.jpg,daytime,snowy,city street
+img-0292,dev,b981e7e3,b981e7e3-e965dc31.jpg,daytime,undefined,city street
+img-0293,dev,b981e7e3,b981e7e3-f39b9a1b.jpg,dawn/dusk,snowy,residential
+img-0294,dev,beffe676,beffe676-8c0d1028.jpg,daytime,clear,city street
+img-0295,dev,c57a8745,c57a8745-d78279a8.jpg,night,clear,city street
+img-0296,dev,b95feaae,b95feaae-690faa76.jpg,night,clear,highway
+img-0297,dev,babc7a6c,babc7a6c-b72195cc.jpg,night,rainy,city street
+img-0298,dev,babc7a6c,babc7a6c-c5941835.jpg,night,rainy,city street
+img-0299,dev,c8aae827,c8aae827-b9b8f6ec.jpg,daytime,undefined,city street
+img-0300,dev,bf383078,bf383078-27a885cb.jpg,daytime,overcast,highway
+img-0301,dev,bf037fa1,bf037fa1-01adcdac.jpg,daytime,undefined,city street

@@ -1,0 +1,190 @@
+# Day 16 · Đề D · Tìm lỗ hổng độ phủ do ảnh gần trùng
+
+So sánh số ảnh trước khi gộp với số cảnh khác nhau sau khi gộp. Tìm các điều kiện còn thiếu và đề xuất thu bù. Đây là bài làm theo nhóm.
+
+## Nộp bài theo 4 bước
+
+1. Sao chép cả thư mục mẫu của đề D. Giữ nguyên tên tệp và tiêu đề cột CSV.
+2. Mở `submission.json`. Điền mã nhóm vào `group_id` và cấu hình thử nghiệm vào mục `protocol`. Giữ nguyên `schema` và `track`. Đổi `status` thành `completed` nếu đã hoàn thành, hoặc `partial` nếu nộp phần đã làm. Với bài chạy lỗi, ghi bước lỗi, log và hướng sửa trong báo cáo.
+3. Điền `data_manifest.csv` và các bảng trong `evidence/` rồi lưu CSV dạng UTF-8. Hoàn thành phần **Khung báo cáo nộp bài** bên dưới.
+4. Chuẩn bị một link repo hoặc notebook mà người chấm có quyền xem. Đặt README, JSON và CSV cùng bài nộp. Nếu dùng notebook, đính kèm hoặc liên kết tới các tệp minh chứng từ notebook. Xem thông báo của Lab Coach về kênh nộp, thời hạn và ai cần gửi link.
+
+## Cách làm và ghi kết quả
+
+- Khai báo các trục trong `protocol.coverage_axes`, ví dụ thời điểm × thời tiết. Trong `evidence/quota.csv`, mỗi dòng ghi một ô cần đo (`cell_id`) và số cảnh mục tiêu (`target`, số nguyên dương). Giữ cả ô có chỉ tiêu nhưng chưa có ảnh.
+- Trong `evidence/observations.csv`, điền một dòng cho mỗi cặp mẫu và ô. Ghi `cell_id=unknown` nếu chưa biết điều kiện, hoặc `scene_id=unknown` nếu chưa biết cảnh. Đặt chỉ tiêu cho các ô đã định nghĩa.
+- Dùng `scene_basis=verified` khi đã xác minh cảnh. Khi cả `scene_id` và `group_id` của manifest cùng chỉ một cảnh, dùng cùng mã. Dùng `scene_basis=estimate` nếu chỉ có cụm ảnh ước lượng và nêu giới hạn.
+- Trong `evidence/pairs.csv`, `grouped` cho biết thuật toán đã gộp cặp hay chưa. `near_duplicate` cho biết kết quả kiểm bằng mắt. Một ca gộp sai có `grouped=true` và `near_duplicate=false`. Nếu chưa gặp ca này, ghi số cặp đã kiểm và giới hạn.
+- Báo số ảnh trước gộp, số cảnh sau gộp, số cảnh thiếu từng ô và kế hoạch thu bù. Nếu một cảnh thuộc nhiều ô, tổng thiếu tính theo lượt cảnh trong ô.
+
+## Các cột dễ nhầm
+
+| Trường | Cách điền |
+| --- | --- |
+| `group_id` | Trong `submission.json` là mã **nhóm học viên**. Trong `data_manifest.csv` là mã **cảnh, chuyến, phiên thu hoặc người tham gia** dùng để gom mẫu liên quan. Dùng `unknown` khi chưa xác định. |
+| `sample_id`, `source_item_id` | `sample_id` là mã nhóm đặt để nối manifest với các bảng minh chứng. `source_item_id` là mã mẫu tại nguồn. |
+| `role` | `train` = huấn luyện, `dev` = phát triển, `pool` = kho ứng viên hoặc nguồn đang phân tích, `test` = kiểm tra độc lập, `excluded` = loại khỏi thử nghiệm. Tách các nhóm mẫu liên quan khi chúng thuộc những tập cần độc lập. |
+| Quyền sử dụng | Ghi nguồn, URL, giấy phép hoặc điều khoản dùng, mục đích dùng, ngày và người kiểm quyền. `rights_status` dùng `allowed`, `review` hoặc `blocked`. `share_allowed` dùng `yes`, `no` hoặc `review`. Đưa mẫu chưa rõ quyền dùng vào `excluded`. Chỉ chia sẻ tư liệu gốc khi có quyền chia sẻ. |
+| `seed`, `reference` | `seed` là số nguyên để có thể lặp lại lựa chọn ngẫu nhiên. Dùng `null` cho cách chạy tất định. `reference` ghi vị trí bằng chứng đã kiểm trong báo cáo hoặc tệp được phép chia sẻ. Các cờ trong CSV dùng `true` hoặc `false`. |
+
+## Ví dụ điền mẫu
+
+Các ID, số liệu và nguồn dưới đây là dữ liệu giả lập. Khi nộp, thay bằng dữ liệu của nhóm.
+
+`submission.json`
+
+```json
+{
+  "schema": "day16-codex-v1",
+  "group_id": "NHOM-DEMO",
+  "track": "D",
+  "status": "completed",
+  "protocol": {
+    "pool": "kho-demo-v1",
+    "evaluation_unit": "scene",
+    "baseline": {
+      "name": "Đếm ảnh trước khi gộp",
+      "seed": null
+    },
+    "proposed": {
+      "name": "Đếm cảnh sau khi gộp",
+      "seed": null
+    },
+    "split_rule": "So sánh hai cách đếm trên cùng tập ảnh và cùng các ô.",
+    "verification_rule": "Đối chiếu mã cảnh và xem lại cặp ảnh gần trùng.",
+    "scene_basis": "verified",
+    "coverage_axes": [
+      "thoi_diem",
+      "thoi_tiet"
+    ],
+    "grouping_rule": "Dùng mã cảnh đã xác minh để gộp."
+  }
+}
+```
+
+`data_manifest.csv` minh họa một dòng. Thêm một dòng cho mỗi mẫu dùng trong các bảng minh chứng.
+
+```csv
+sample_id,source_name,source_url,source_version,source_item_id,access_date,license_ref,rights_status,approved_use,rights_checked_on,rights_checked_by,share_allowed,transformations,checksum,role,group_id
+img-01,DuLieuDemo,https://example.org/day16-demo,v1,goc-01,2026-11-29,Giay-phep-demo,allowed,lab,2026-11-29,Nguoi-kiem-demo,no,none,,pool,scene-01
+```
+
+`evidence/quota.csv`
+
+```csv
+cell_id,target
+dem_mua,2
+dem_suong,1
+```
+
+`evidence/observations.csv`
+
+```csv
+sample_id,cell_id,scene_id
+img-01,dem_mua,scene-01
+img-02,dem_mua,scene-01
+img-03,unknown,unknown
+```
+
+`evidence/pairs.csv`
+
+```csv
+left_id,right_id,grouped,near_duplicate,reference
+img-01,img-02,true,true,README.md
+```
+
+Ô `dem_mua` có 2 ảnh thuộc 1 cảnh, còn thiếu 1 cảnh. Ô `dem_suong` có 0 ảnh, còn thiếu 1 cảnh. `unknown` được báo riêng.
+
+## Khung báo cáo nộp bài
+
+Điền nội dung thật dưới từng mục sau.
+
+### Vấn đề và nghiên cứu
+
+[Nêu phạm vi, giả thuyết, ít nhất một tài liệu kỹ thuật đáng tin cậy đã đọc và lý do chọn phương pháp.]
+
+### Dữ liệu và quyền sử dụng
+
+**Lý do chọn dữ liệu.** Nhóm dùng BDD100K, một bộ ảnh camera hành trình trên ô tô. Có hai lý do:
+
+- Mỗi ảnh có sẵn nhãn `timeofday` và `weather`, khớp với hai trục độ phủ của bài là thời điểm và thời tiết.
+- Nhiều ảnh đến từ cùng một phiên thu (cùng xe, cùng camera). Vì vậy, đếm theo ảnh có thể làm độ phủ trông cao hơn thực tế. Đây đúng là hiện tượng đề D yêu cầu đo.
+
+**Nguồn và phiên bản.**
+
+- Ảnh lấy từ `images/100k/val` của BDD100K: 10.000 ảnh, kích thước 1280×720.
+- Nhãn lấy từ tệp `bdd100k_labels_release/bdd100k/labels/bdd100k_labels_images_val.json`.
+- Nơi tải bản lưu trữ: bản sao trên Kaggle do tài khoản `solesensei` đăng, https://www.kaggle.com/datasets/solesensei/solesensei_bdd100k (bản 2, "labels release", ngày 2019-05-21). Phần mô tả trên Kaggle ghi dữ liệu lấy từ https://bdd-data.berkeley.edu/. Trường giấy phép trên Kaggle ghi "Other (specified in description)" và trỏ tới giấy phép chính thức https://doc.bdd100k.com/license.html.
+- Chỉ dùng tập `val`. Thư mục `train` trong bản tải chưa đầy đủ (1.160 ảnh) nên không dùng.
+
+**Đơn vị gom nhóm (`group_id`).** Mỗi ảnh BDD100K là một khung hình lấy từ một video riêng. Tên tệp có dạng `xxxxxxxx-yyyyyyyy.jpg`. Nhóm coi các ảnh có cùng 8 ký tự đầu là cùng một **phiên thu**.
+
+- Bằng chứng: nhóm xem bằng mắt 6 ảnh thuộc 2 phiên `b1c81faa` và `bcaf73c1`. Ảnh cùng phiên có chung kính chắn gió và nắp capô, chung điều kiện ánh sáng, nhưng chụp ở các đoạn đường khác nhau.
+- Giới hạn: BDD100K không công bố ý nghĩa của tiền tố này. Đây là suy luận của nhóm, nên khai báo `scene_basis=estimate`.
+
+**Cách chia tập.** Script `D/scripts/01_sample.py` chọn mẫu theo các bước sau:
+
+1. Xáo ngẫu nhiên danh sách phiên thu với seed 16.
+2. Lấy lần lượt từng phiên cho tới khi tập `pool` có ít nhất 240 ảnh.
+3. Lấy tiếp cho tới khi tập `dev` có ít nhất 60 ảnh.
+
+Hai tập được tách theo phiên, nên không phiên nào có ảnh ở cả `dev` và `pool`. Tập `dev` chỉ dùng để chọn ngưỡng gộp. Mọi số liệu báo cáo đều tính trên `pool`.
+
+| Tập | Số ảnh | Số phiên thu | Số phiên có hơn 1 ảnh | Phiên lớn nhất |
+| --- | ---: | ---: | ---: | ---: |
+| pool | 241 | 139 | 41 | 11 ảnh |
+| dev | 60 | 37 | 9 | 6 ảnh |
+
+Mọi ảnh đều có một dòng trong `data_manifest.csv`, kèm checksum SHA-256 của tệp gốc và tên tệp gốc trong `source_item_id`. Chạy lại script với cùng seed sẽ cho ra đúng danh sách này.
+
+**Phân bố điều kiện trong pool.** Bảng dưới lấy từ nhãn gốc của BDD100K và chưa được kiểm bằng mắt. Người 2 sẽ kiểm ở bước 2.
+
+| Thời điểm × thời tiết | Số ảnh | Số phiên thu |
+| --- | ---: | ---: |
+| night × clear | 98 | 50 |
+| daytime × clear | 34 | 25 |
+| daytime × overcast | 23 | 19 |
+| daytime × partly cloudy | 19 | 17 |
+| daytime × snowy | 10 | 6 |
+| night × rainy | 9 | 7 |
+| night × snowy | 7 | 5 |
+| dawn/dusk × clear | 7 | 7 |
+| daytime × rainy | 6 | 6 |
+| Các ô còn lại | 28 | — |
+
+Trong pool có 21 ảnh mang nhãn `undefined` ở ít nhất một trục. Nếu không gán được bằng mắt, các ảnh này sẽ được xếp vào ô `unknown`.
+
+**Giới hạn của dữ liệu.**
+
+- Bản 100K chỉ có một khung hình cho mỗi video, nên có rất ít cặp ảnh gần trùng theo đúng nghĩa đen. Phần "trùng" mà nhóm đo chủ yếu là các ảnh trùng phiên thu.
+- Đơn vị phiên thu là suy luận từ tên tệp, như đã nói ở trên.
+- Một số điều kiện gần như vắng mặt trong pool, ví dụ `foggy` chỉ có 1 ảnh.
+- Dữ liệu chủ yếu thu ở Mỹ, nên kết luận về độ phủ không đại diện cho đường phố Việt Nam.
+
+**Quyền sử dụng.**
+
+- **Ảnh và nhãn BDD100K** dùng theo BDD100K License. Bản quyền thuộc The Regents of the University of California. Nhóm kiểm quyền ngày 2026-11-30 và ghi kết quả trong manifest: `rights_status=allowed`, `rights_checked_by=Bùi Thanh Tân`.
+  - **Dùng cho học tập và nghiên cứu:** được phép. Điều khoản cấp quyền dùng *"for educational, research, and not-for-profit purposes, without fee and without a signed licensing agreement"*. Bài lab này là học tập, phi lợi nhuận.
+  - **Dùng thương mại:** chỉ dành cho thành viên BDD và BAIR Commons. Nhóm không dùng cho mục đích thương mại.
+  - **Sao chép và phân phối:** được phép với điều kiện giữ nguyên thông báo bản quyền trong mọi bản sao. Điều khoản không nói riêng về việc chia sẻ ảnh, nên nhóm chọn cách thận trọng: chỉ chia sẻ ảnh trong nội bộ nhóm, kèm tệp thông báo bản quyền, và để `share_allowed=no` cho bài nộp.
+  - **Trích dẫn:** nhóm trích dẫn bài báo BDD100K (Yu và cộng sự, CVPR 2020, arXiv:1805.04687).
+  - **Giới hạn của việc kiểm quyền:** ngày 2026-11-30, trang giấy phép chính thức (doc.bdd100k.com) và trang tải (bdd-data.berkeley.edu) đều không truy cập được. Nội dung điều khoản ở trên được đọc từ bản thông báo bản quyền của UC Regents đi kèm một bản sao BDD100K trên Hugging Face (https://huggingface.co/datasets/dgural/bdd100k). Giấy phép BSD-3-Clause trên GitHub `bdd100k/bdd100k` là giấy phép của **mã nguồn**, không áp dụng cho dữ liệu. Nhóm sẽ đối chiếu lại với trang chính thức khi trang này truy cập được.
+- **Mô hình CLIP** (`openai/clip-vit-base-patch32`) chỉ dùng để trích embedding. Mô hình được phát hành theo giấy phép MIT trên kho mã CLIP; nhóm sẽ đối chiếu lại với model card khi chạy bước 4.
+- **Chia sẻ.** Mọi ảnh đều để `share_allowed=no`. Ảnh gốc không đưa lên repo, vì thư mục `D/data/` đã nằm trong `.gitignore`. Trong nhóm, ảnh chỉ được chia sẻ qua kênh riêng tư mà thành viên nhóm mới xem được. Ảnh có biển số xe và người đi đường, nên bài nộp chỉ đưa mã ảnh, bảng số liệu và (nếu điều khoản cho phép) ảnh thu nhỏ đã làm mờ biển số và khuôn mặt.
+- Nhóm không tự thu dữ liệu và không dùng dữ liệu diễn cảnh hay mô phỏng.
+
+### Cài đặt và chạy lại
+
+[Ghi phiên bản thư viện, lệnh hoặc thứ tự ô notebook, cấu hình và một bước có thể chạy lại khi demo.]
+
+### Đối chứng và kết quả
+
+[Nêu đối chứng, điều kiện so sánh, bảng kết quả, đơn vị đếm và đường dẫn tới bằng chứng. Ghi tử số và mẫu số với các tỷ lệ.]
+
+### Phân tích lỗi và bước tiếp theo
+
+[Mô tả ít nhất một ca sai hoặc một giới hạn của phương pháp. Nêu cách xử lý hoặc cách kiểm chứng tiếp.]
+
+### Demo và đóng góp
+
+[Ghi mỗi thành viên làm gì, bước đã demo và lời giải thích một ca sai. Nếu có thử thách bổ sung, dẫn tới phần minh chứng.]

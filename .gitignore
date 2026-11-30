@@ -1,0 +1,4 @@
+# Ảnh BDD100K: share_allowed=no, không đưa lên repo
+data/
+work/*.npy
+work/review.html
