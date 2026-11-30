@@ -316,7 +316,41 @@ Các ảnh trong bảng này là những ca đã biết, chưa phải kết qu�
 
 ### Phân tích lỗi và bước tiếp theo
 
-[Mô tả ít nhất một ca sai hoặc một giới hạn của phương pháp. Nêu cách xử lý hoặc cách kiểm chứng tiếp.]
+> **Trạng thái nhãn.** Cột `near_duplicate` hiện do mô hình AI (Claude) xem ảnh và chấm, **chưa có người xác nhận**. Người 4 sẽ xem lại, sau đó Người 5 chấm độc lập. Mọi con số dưới đây là tạm thời cho tới khi xong hai bước đó.
+
+**Cách kiểm.** `python scripts/04_review.py` lấy mẫu 106 cặp trong pool với seed 16, xáo thứ tự và tạo trang chấm `work/review.html`. Trang này không hiện mã phiên và không hiện CLIP có gộp hay không. Hai ảnh là gần trùng khi chụp cùng một chỗ, gần như cùng lúc và thấy cùng vật cố định (nhà, biển báo, ngã tư). Chỉ giống xe, trời tối hoặc kiểu đường thì không tính. Không chắc thì ghi `false` kèm ghi chú.
+
+**Kết quả** (`evidence/pairs.csv`; nhãn và ghi chú từng cặp ở `work/review_labels_ai.csv`):
+
+| Nhóm | Số cặp trong pool | Số cặp kiểm | Gần trùng | Không gần trùng |
+| --- | ---: | ---: | ---: | ---: |
+| A. CLIP gộp, cùng phiên | 50 | 50 | 0/50 | 50/50 |
+| B. CLIP gộp, khác phiên | 916 | 36 | 0/36 | 36/36 |
+| C. CLIP không gộp, cùng phiên | 214 | 20 | 0/20 | 20/20 |
+| **Tổng** | 1.180 | 106 | 0/106 | 106/106 |
+
+- **Gộp sai:** 86/86 cặp đã gộp được kiểm là không gần trùng. Nhóm A được kiểm hết. Nhóm B lấy một cặp ở mỗi cụm có cặp khác phiên, nên không suy thẳng ra tỷ lệ của cả 916 cặp.
+- **50 cặp mà bước gộp tính là "gộp đúng" không phải gần trùng.** Chúng chỉ đúng theo nghĩa cùng phiên thu. Vì vậy precision 0.052 ở mục Cài đặt đo mức khớp với phiên, không đo mức phát hiện ảnh gần trùng.
+- **Bỏ sót:** chưa thấy ca nào trong 20 cặp nhóm C. Cặp không gộp và khác phiên không được kiểm, nên chưa kết luận được về recall.
+
+**Ca gộp sai để demo: `img-0017` và `img-0099` (cụm `cl-2`, cặp số 92).** CLIP gộp hai ảnh này, nhưng một ảnh chụp ban đêm, một ảnh chụp ban ngày, ở hai con phố khác nhau và thuộc hai phiên khác nhau. Cả hai đều có một chiếc taxi vàng cùng kiểu ngay trước mũi xe và dải chắn bê tông bên trái. Giải thích có thể là CLIP mã hóa nội dung chính của ảnh nên vật thể nổi bật lấn át địa điểm và ánh sáng; nhóm chưa làm thí nghiệm để xác nhận. Nếu đếm mỗi cụm là một cảnh, một ảnh `dem_quang` và một ảnh `ngay_quang` sẽ bị coi là cùng một cảnh. Đây là hai ô khác nhau trong bảng độ phủ.
+
+**Hai ca phụ.** `img-0019` và `img-0093` (`cl-0`, cặp 64): đường đêm có cọc cảnh báo và hầm chui ban ngày có tuyết. `img-0185` và `img-0134` (`cl-80`, cặp 85): ban đêm, hai cây cầu thép khác nhau.
+
+**Giới hạn.**
+
+- **Phiên thu không phải là một cảnh.** Cả 70/70 cặp cùng phiên đã kiểm đều ở chỗ khác nhau. Phiên `c4dbd719` (`img-0073` đêm, `img-0074` ngày) và `fe1d74f0` (`img-0167` ngày, `img-0168` đêm) còn có cả ảnh ngày lẫn ảnh đêm. Nhận định "ảnh cùng phiên chung điều kiện ánh sáng" ở mục Dữ liệu vì vậy không đúng với mọi phiên. Đếm theo phiên có thể làm số cảnh thấp hơn thực tế, nên `scene_basis` phải là `estimate`.
+- **Dữ liệu gần như không có ảnh gần trùng để phát hiện.** Bản 100K chỉ có một khung hình cho mỗi video. Kết quả 0/106 phù hợp với điều này, và chưa đủ để nói CLIP kém trên dữ liệu có ảnh gần trùng thật.
+- **Cách chấm.** Nhãn do một mô hình AI chấm một lần trên ảnh thu nhỏ 470×264, chỉ 6 cặp được phóng to lên 640×360. Trong 106 cặp có 36 cặp được đánh dấu cần xem lại: 6 cặp ranh giới, 9 cặp cùng xe và cùng kiểu đường, 21 cặp quá tối.
+- **Cặp ranh giới.** Nếu nới định nghĩa thành "cùng tuyến đường, cùng lúc", 6 cặp ưu tiên 1 có thể đổi sang gần trùng: 5 cặp nhóm A (24, 68, 69, 90, 101) và 1 cặp nhóm C (41). Khi đó gộp sai là 81/86 và có 1/20 ca bỏ sót. Ca demo không bị ảnh hưởng.
+
+**Bước tiếp theo.**
+
+1. Người 4 xem lại bằng `python scripts/04_review.py --hints work/review_labels_ai.csv`, bắt đầu từ 36 cặp được đánh dấu.
+2. Người 5 chấm độc lập bằng `python scripts/04_review.py` (không có gợi ý), rồi đếm cặp bất đồng bằng `--compare`.
+3. Chạy lại `--apply` với tệp nhãn đã thống nhất để cập nhật `evidence/pairs.csv` và bảng trên.
+4. Thử lại trên dữ liệu có nhiều khung hình của cùng video (ví dụ BDD100K MOT), nơi có ảnh gần trùng thật, để đo được recall.
+5. Không gộp hai ảnh khác ô điều kiện. Quy tắc này chặn được ca taxi, nhưng không sửa được các cặp khác phố trong cùng ô, như cặp 85.
 
 ### Demo và đóng góp
 
