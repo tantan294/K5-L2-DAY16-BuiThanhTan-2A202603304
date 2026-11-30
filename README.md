@@ -175,7 +175,69 @@ Trong pool có 21 ảnh mang nhãn `undefined` ở ít nhất một trục. Nế
 
 ### Cài đặt và chạy lại
 
-[Ghi phiên bản thư viện, lệnh hoặc thứ tự ô notebook, cấu hình và một bước có thể chạy lại khi demo.]
+**Phiên bản.**
+
+| Thành phần   | Phiên bản                     |
+| ------------ | ----------------------------- |
+| Python       | 3.13.5                        |
+| torch        | 2.14.1 (bản CPU)              |
+| transformers | 4.57.3                        |
+| scikit-learn | 1.6.1                         |
+| pillow       | 11.1.0                        |
+| Mô hình      | `openai/clip-vit-base-patch32 |
+
+Chạy trên CPU, không cần GPU. Với 301 ảnh, lần chạy đầu mất khoảng 3–7 phút (gồm tải mô hình), các lần sau khoảng 1–2 phút nhờ cache embedding.
+
+**Thứ tự chạy** (từ thư mục gốc của bài):
+
+```
+pip install torch transformers "scikit-learn>=1.2" pillow
+python scripts/01_sample.py --src <thư mục BDD100K>   # Người 1: tạo data/images, data_manifest.csv
+python scripts/03_group.py                            # Người 3: gộp bằng CLIP
+```
+
+Các bước 02, 04, 05 do Người 2, 4, 5 phụ trách.
+
+**Cấu hình của bước gộp (`scripts/03_group.py`).**
+
+- Embedding: CLIP ViT-B/32, vector đã chuẩn hóa L2.
+- Gộp: `AgglomerativeClustering`, khoảng cách cosine, liên kết `average`, cắt theo `distance_threshold`.
+- Nhãn để chấm: `group_id` (phiên thu, `scene_basis=estimate`). Một cặp ảnh được tính là "gộp đúng" khi cùng cụm và cùng `group_id`.
+- Ngưỡng chỉ chọn trên `dev`. Tiêu chí: F1 theo cặp cao nhất, hòa thì lấy ngưỡng nhỏ hơn. Pool không tham gia chọn ngưỡng.
+- Phép gộp là tất định, không có yếu tố ngẫu nhiên. Seed 16 chỉ dùng ở bước chia dev/pool.
+- Embedding được cache ở `work/embeddings.npy` (đã gitignore). Xóa file này để tính lại.
+- Script đặt `USE_TF=0` để transformers không nạp TensorFlow, vì TensorFlow trên máy nhóm bị lỗi DLL và bài này chỉ cần torch.
+- Trên Windows, nếu in tiếng Việt bị lỗi mã hóa, chạy với `PYTHONIOENCODING=utf-8`.
+
+**Kết quả thử ngưỡng trên dev** (60 ảnh, 37 phiên, 53 cặp cùng phiên; chi tiết ở `work/threshold_dev.csv`):
+
+| Ngưỡng | Số cụm | Gộp đúng | Gộp sai | Bỏ sót | Precision | Recall | F1 |
+| ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| 0.02 | 60 | 0 | 0 | 53 | 1.000 | 0.000 | 0.000 |
+| 0.05 | 60 | 0 | 0 | 53 | 1.000 | 0.000 | 0.000 |
+| 0.08 | 55 | 4 | 2 | 49 | 0.667 | 0.075 | 0.136 |
+| 0.10 | 51 | 4 | 9 | 49 | 0.308 | 0.075 | 0.121 |
+| **0.15** | 35 | 10 | 53 | 43 | 0.159 | 0.189 | **0.172** |
+| 0.20 | 18 | 21 | 284 | 32 | 0.069 | 0.396 | 0.117 |
+| 0.25 | 11 | 25 | 370 | 28 | 0.063 | 0.472 | 0.112 |
+| 0.30 | 5 | 45 | 1388 | 8 | 0.031 | 0.849 | 0.061 |
+| 0.35 | 1 | 53 | 1717 | 0 | 0.030 | 1.000 | 0.058 |
+| 0.40 | 1 | 53 | 1717 | 0 | 0.030 | 1.000 | 0.058 |
+| 0.50 | 1 | 53 | 1717 | 0 | 0.030 | 1.000 | 0.058 |
+
+**Ngưỡng chốt: 0.15** (F1 cao nhất trên dev). Ngưỡng này không đổi sau khi chạy pool.
+
+**Kết quả trên pool @ 0.15:** 97 cụm so với 139 phiên; 50 cặp gộp đúng, 916 cặp gộp sai, 214 cặp bỏ sót; precision 0.052, recall 0.189, F1 0.081.
+
+**Nhận xét và giới hạn.**
+
+- Không ngưỡng nào cho kết quả tốt. F1 cao nhất chỉ 0.172. Ngưỡng thấp (≤ 0.05) không gộp gì, ngưỡng cao hơn 0.15 thì gộp sai tăng rất nhanh. Vì vậy nhóm **không dùng cụm CLIP để đếm cảnh**, mà đếm theo `group_id`. CLIP chỉ dùng để kiểm tra mức tin cậy của việc gộp tự động.
+- Số cụm ở ngưỡng 0.15 (35) gần với số phiên (37) chỉ là trùng hợp. Precision 0.159 cho thấy các cụm không khớp với phiên thu.
+- Ảnh cùng phiên thu chỉ chung xe và camera chứ không chung cảnh đường, nên CLIP khó nhận ra. Ngược lại, ảnh khác phiên nhưng cùng điều kiện (ví dụ ban đêm trên đường cao tốc) trông giống nhau và dễ bị gộp sai.
+- Nhãn "đúng" là `group_id` suy luận từ tên tệp, và cùng phiên không chắc đã gần trùng khi nhìn bằng mắt. Vì vậy, số "gộp sai" ở trên là cận trên. Con số được kiểm bằng mắt nằm ở bước 5 (`evidence/pairs.csv`).
+- Dev chỉ có 53 cặp cùng phiên, nên chênh lệch F1 giữa các ngưỡng gần nhau (ví dụ 0.08 và 0.15) nằm trong mức nhiễu.
+
+**Bước chạy lại khi demo:** `python scripts/03_group.py`. Nếu `work/embeddings.npy` đã có thì script chạy dưới 10 giây và in lại bảng thử ngưỡng cùng kết quả pool.
 
 ### Đối chứng và kết quả
 
