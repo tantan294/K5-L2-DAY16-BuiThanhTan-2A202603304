@@ -101,14 +101,23 @@ img-01,img-02,true,true,README.md
 
 ### Vấn đề và nghiên cứu
 
-[Nêu phạm vi, giả thuyết, ít nhất một tài liệu kỹ thuật đáng tin cậy đã đọc và lý do chọn phương pháp.]
+**Phạm vi.** Đo độ phủ theo hai trục thời điểm × thời tiết trên 241 ảnh `pool` của BDD100K (ảnh 100K, tập `val`), với 14 ô có chỉ tiêu. Bài không huấn luyện mô hình và không đo chất lượng của mô hình nhận dạng.
+
+**Câu hỏi và giả thuyết.** Nhiều ảnh có thể đến từ cùng một cảnh, nên đếm ảnh có thể làm một ô trông đã đủ trong khi số cảnh khác nhau còn thiếu. Giả thuyết: đếm theo cảnh cho số thiếu lớn hơn đếm theo ảnh. Một câu hỏi phụ: embedding ảnh có sẵn có tự gộp được các ảnh cùng cảnh không?
+
+**Tài liệu.**
+
+- Barz và Denzler, *Do We Train on Test Data? Purging CIFAR of Near-Duplicates*, Journal of Imaging 6(6):41, 2020, https://arxiv.org/abs/1902.00423. Bài báo tìm ảnh gần trùng bằng đặc trưng CNN đã chuẩn hóa L2 và láng giềng gần nhất, rồi **kiểm các cặp ứng viên bằng mắt**, vì chỉ đặt ngưỡng sẽ cho nhiều ca dương tính giả. Ảnh trùng chiếm 3,3% tập test CIFAR-10 và 10% tập test CIFAR-100.
+- Radford và cộng sự, *Learning Transferable Visual Models From Natural Language Supervision* (CLIP), 2021, https://arxiv.org/abs/2103.00020. CLIP được huấn luyện để ghép đúng ảnh với chú thích, trên 400 triệu cặp ảnh và chữ.
+
+**Lý do chọn phương pháp.** Theo cách làm của Barz và Denzler, máy chỉ đề xuất cặp giống nhau dựa trên khoảng cách embedding, còn người quyết định cặp nào gần trùng. Nhóm dùng CLIP vì có sẵn trọng số và không phải huấn luyện. Khác biệt cần lưu ý: CLIP không được huấn luyện riêng để phát hiện ảnh trùng, nên ngưỡng phải chọn trên `dev` và kết quả phải được kiểm lại.
 
 ### Dữ liệu và quyền sử dụng
 
 **Lý do chọn dữ liệu.** Nhóm dùng BDD100K, một bộ ảnh camera hành trình trên ô tô. Có hai lý do:
 
 - Mỗi ảnh có sẵn nhãn `timeofday` và `weather`, khớp với hai trục độ phủ của bài là thời điểm và thời tiết.
-- Nhiều ảnh đến từ cùng một phiên thu (cùng xe, cùng camera). Vì vậy, đếm theo ảnh có thể làm độ phủ trông cao hơn thực tế. Đây đúng là hiện tượng đề D yêu cầu đo.
+- Nhiều ảnh đến từ cùng một phiên thu (cùng xe, cùng camera). Vì vậy, đếm theo ảnh có thể làm độ phủ trông cao hơn thực tế. Nhóm dùng phiên thu làm đơn vị thay thế cho cảnh. Kiểm cặp ở bước 5 cho thấy ảnh cùng phiên không gần trùng khi nhìn bằng mắt, nên đây chưa phải đúng hiện tượng ảnh gần trùng mà đề D nêu.
 
 **Nguồn và phiên bản.**
 
@@ -119,10 +128,10 @@ img-01,img-02,true,true,README.md
 
 **Đơn vị gom nhóm (`group_id`).** Mỗi ảnh BDD100K là một khung hình lấy từ một video riêng. Tên tệp có dạng `xxxxxxxx-yyyyyyyy.jpg`. Nhóm coi các ảnh có cùng 8 ký tự đầu là cùng một **phiên thu**.
 
-- Bằng chứng: nhóm xem bằng mắt 6 ảnh thuộc 2 phiên `b1c81faa` và `bcaf73c1`. Ảnh cùng phiên có chung kính chắn gió và nắp capô, chung điều kiện ánh sáng, nhưng chụp ở các đoạn đường khác nhau.
+- Bằng chứng: nhóm xem bằng mắt 6 ảnh thuộc 2 phiên `b1c81faa` và `bcaf73c1`. Ảnh cùng phiên có chung kính chắn gió và nắp capô, chung điều kiện ánh sáng, nhưng chụp ở các đoạn đường khác nhau. Nhận xét về ánh sáng chỉ đúng với 6 ảnh đã xem: phiên `c4dbd719` và `fe1d74f0` có cả ảnh ngày lẫn ảnh đêm.
 - Giới hạn: BDD100K không công bố ý nghĩa của tiền tố này. Đây là suy luận của nhóm, nên khai báo `scene_basis=estimate`.
 
-**Cách chia tập.** Script `D/scripts/01_sample.py` chọn mẫu theo các bước sau:
+**Cách chia tập.** Script `scripts/01_sample.py` chọn mẫu theo các bước sau:
 
 1. Xáo ngẫu nhiên danh sách phiên thu với seed 16.
 2. Lấy lần lượt từng phiên cho tới khi tập `pool` có ít nhất 240 ảnh.
@@ -137,7 +146,7 @@ Hai tập được tách theo phiên, nên không phiên nào có ảnh ở cả
 
 Mọi ảnh đều có một dòng trong `data_manifest.csv`, kèm checksum SHA-256 của tệp gốc và tên tệp gốc trong `source_item_id`. Chạy lại script với cùng seed sẽ cho ra đúng danh sách này.
 
-**Phân bố điều kiện trong pool.** Bảng dưới lấy từ nhãn gốc của BDD100K và chưa được kiểm bằng mắt. Người 2 sẽ kiểm ở bước 2.
+**Phân bố điều kiện trong pool.** Bảng dưới lấy từ nhãn gốc của BDD100K. Người 2 đã gán lại bằng mắt cho từng ảnh ở bước 2 (`work/image_conditions.csv`); bảng theo nhãn mắt nằm ở phần Kế hoạch thu bù và là bảng dùng để kết luận.
 
 | Thời điểm × thời tiết | Số ảnh | Số phiên thu |
 | --- | ---: | ---: |
@@ -152,7 +161,7 @@ Mọi ảnh đều có một dòng trong `data_manifest.csv`, kèm checksum SHA-
 | daytime × rainy | 6 | 6 |
 | Các ô còn lại | 28 | — |
 
-Trong pool có 21 ảnh mang nhãn `undefined` ở ít nhất một trục. Nếu không gán được bằng mắt, các ảnh này sẽ được xếp vào ô `unknown`.
+Theo nhãn gốc, trong pool có 21 ảnh mang nhãn `undefined` ở ít nhất một trục. Người 2 đã gán được tất cả bằng mắt, nên không ảnh nào thuộc ô `unknown`.
 
 **Giới hạn của dữ liệu.**
 
@@ -166,11 +175,11 @@ Trong pool có 21 ảnh mang nhãn `undefined` ở ít nhất một trục. Nế
 - **Ảnh và nhãn BDD100K** dùng theo BDD100K License. Bản quyền thuộc The Regents of the University of California. Nhóm kiểm quyền ngày 2026-11-30 và ghi kết quả trong manifest: `rights_status=allowed`, `rights_checked_by=Bùi Thanh Tân`.
   - **Dùng cho học tập và nghiên cứu:** được phép. Điều khoản cấp quyền dùng *"for educational, research, and not-for-profit purposes, without fee and without a signed licensing agreement"*. Bài lab này là học tập, phi lợi nhuận.
   - **Dùng thương mại:** chỉ dành cho thành viên BDD và BAIR Commons. Nhóm không dùng cho mục đích thương mại.
-  - **Sao chép và phân phối:** được phép với điều kiện giữ nguyên thông báo bản quyền trong mọi bản sao. Điều khoản không nói riêng về việc chia sẻ ảnh, nên nhóm chọn cách thận trọng: chỉ chia sẻ ảnh trong nội bộ nhóm, kèm tệp thông báo bản quyền, và để `share_allowed=no` cho bài nộp.
+  - **Sao chép và phân phối:** được phép với điều kiện giữ nguyên thông báo bản quyền trong mọi bản sao. Điều khoản không nói riêng về việc chia sẻ ảnh, nên nhóm chọn cách thận trọng: chỉ chia sẻ ảnh trong nội bộ nhóm, kèm tệp thông báo bản quyền (`BDD100K_NOTICE.txt`, có ở gốc repo và cần nằm trong `data/` của mỗi bản sao), và để `share_allowed=no` cho bài nộp.
   - **Trích dẫn:** nhóm trích dẫn bài báo BDD100K (Yu và cộng sự, CVPR 2020, arXiv:1805.04687).
-  - **Giới hạn của việc kiểm quyền:** ngày 2026-11-30, trang giấy phép chính thức (doc.bdd100k.com) và trang tải (bdd-data.berkeley.edu) đều không truy cập được. Nội dung điều khoản ở trên được đọc từ bản thông báo bản quyền của UC Regents đi kèm một bản sao BDD100K trên Hugging Face (https://huggingface.co/datasets/dgural/bdd100k). Giấy phép BSD-3-Clause trên GitHub `bdd100k/bdd100k` là giấy phép của **mã nguồn**, không áp dụng cho dữ liệu. Nhóm sẽ đối chiếu lại với trang chính thức khi trang này truy cập được.
-- **Mô hình CLIP** (`openai/clip-vit-base-patch32`) chỉ dùng để trích embedding. Mô hình được phát hành theo giấy phép MIT trên kho mã CLIP; nhóm sẽ đối chiếu lại với model card khi chạy bước 4.
-- **Chia sẻ.** Mọi ảnh đều để `share_allowed=no`. Ảnh gốc không đưa lên repo, vì thư mục `D/data/` đã nằm trong `.gitignore`. Trong nhóm, ảnh chỉ được chia sẻ qua kênh riêng tư mà thành viên nhóm mới xem được. Ảnh có biển số xe và người đi đường, nên bài nộp chỉ đưa mã ảnh, bảng số liệu và (nếu điều khoản cho phép) ảnh thu nhỏ đã làm mờ biển số và khuôn mặt.
+  - **Giới hạn của việc kiểm quyền:** ngày 2026-11-30, trang giấy phép chính thức (doc.bdd100k.com) và trang tải (bdd-data.berkeley.edu) đều không truy cập được. Nội dung điều khoản ở trên được đọc từ bản thông báo bản quyền của UC Regents đi kèm một bản sao BDD100K trên Hugging Face (https://huggingface.co/datasets/dgural/bdd100k). Giấy phép BSD-3-Clause trên GitHub `bdd100k/bdd100k` là giấy phép của **mã nguồn**, không áp dụng cho dữ liệu. Cùng ngày, nội dung này được đối chiếu với tệp giấy phép trong kho chính thức của BDD100K (https://raw.githubusercontent.com/bdd100k/bdd100k/master/doc/source/license.rst), nơi ghi rằng dữ liệu và nhãn tải từ bdd-data.berkeley.edu theo giấy phép này. Hai trang doc.bdd100k.com và bdd-data.berkeley.edu vẫn chưa truy cập được.
+- **Mô hình CLIP** (`openai/clip-vit-base-patch32`) chỉ dùng để trích embedding. Đối chiếu ngày 2026-11-30: kho mã https://github.com/openai/CLIP dùng giấy phép MIT (Copyright 2021 OpenAI). Model card trên Hugging Face (https://huggingface.co/openai/clip-vit-base-patch32) không ghi giấy phép riêng, nói mô hình là sản phẩm nghiên cứu và mọi việc triển khai đều nằm ngoài phạm vi. Bài này chỉ dùng để học tập, không triển khai.
+- **Chia sẻ.** Mọi ảnh đều để `share_allowed=no`. Ảnh gốc không đưa lên repo, vì thư mục `data/` đã nằm trong `.gitignore`. Trong nhóm, ảnh chỉ được chia sẻ qua kênh riêng tư mà thành viên nhóm mới xem được. Ảnh có biển số xe và người đi đường, nên bài nộp chỉ đưa mã ảnh, bảng số liệu và (nếu điều khoản cho phép) ảnh thu nhỏ đã làm mờ biển số và khuôn mặt.
 - Nhóm không tự thu dữ liệu và không dùng dữ liệu diễn cảnh hay mô phỏng.
 
 ### Cài đặt và chạy lại
@@ -184,7 +193,7 @@ Trong pool có 21 ảnh mang nhãn `undefined` ở ít nhất một trục. Nế
 | transformers | 4.57.3                        |
 | scikit-learn | 1.6.1                         |
 | pillow       | 11.1.0                        |
-| Mô hình      | `openai/clip-vit-base-patch32 |
+| Mô hình      | `openai/clip-vit-base-patch32` |
 
 Chạy trên CPU, không cần GPU. Với 301 ảnh, lần chạy đầu mất khoảng 3–7 phút (gồm tải mô hình), các lần sau khoảng 1–2 phút nhờ cache embedding.
 
@@ -192,11 +201,16 @@ Chạy trên CPU, không cần GPU. Với 301 ảnh, lần chạy đầu mất k
 
 ```
 pip install torch transformers "scikit-learn>=1.2" pillow
-python scripts/01_sample.py --src <thư mục BDD100K>   # Người 1: tạo data/images, data_manifest.csv
-python scripts/03_group.py                            # Người 3: gộp bằng CLIP
+python scripts/01_sample.py --src <thư mục BDD100K> --rights-status allowed --checked-by "Bùi Thanh Tân" --checked-on 2026-11-30 --source-url "https://www.kaggle.com/datasets/solesensei/solesensei_bdd100k" --license-ref "BDD100K License (UC Regents; giao duc/nghien cuu/phi loi nhuan) https://doc.bdd100k.com/license.html"
+python scripts/02_observations.py   # Người 2: evidence/observations.csv, bảng thiếu
+python scripts/03_group.py          # Người 3: gộp bằng CLIP, ghi work/clusters.csv
+python scripts/04_review.py         # Người 4: tạo trang chấm cặp work/review.html
+python scripts/05_results.py        # Người 5: so ba cách đếm, kiểm tra trước khi nộp
 ```
 
-Các bước 02, 04, 05 do Người 2, 4, 5 phụ trách.
+`01_sample.py` xóa và tạo lại `data/images`, đồng thời ghi đè `data_manifest.csv`, nên phải truyền đủ các tham số quyền như trên. Nếu đã có `data/images` thì bỏ qua bước này.
+
+**Chạy lại trên máy khác cho cụm khác.** Ngày 2026-11-30, chạy `03_group.py` trên một máy thứ hai (ảnh khớp checksum 301/301; Python 3.11.4, scikit-learn 1.7.1, pillow 11.3.0) cho **92 cụm** thay vì 97, với 49 cặp gộp đúng, 1038 gộp sai, 215 bỏ sót; F1 trên dev ở ngưỡng 0.15 là 0.258 thay vì 0.172. Ngưỡng chốt vẫn là 0.15. Embedding tính trên máy đó cũng cho 92 cụm với transformers 5.23.0 và 4.57.3, nên chênh lệch không chỉ do phiên bản transformers. Chưa xác định được nguyên nhân. Mọi số liệu trong báo cáo và `evidence/pairs.csv` dựa trên `work/clusters.csv` đã commit (97 cụm). Bảng đếm phiên thu không phụ thuộc vào CLIP.
 
 **Cấu hình của bước gộp (`scripts/03_group.py`).**
 
@@ -237,11 +251,33 @@ Các bước 02, 04, 05 do Người 2, 4, 5 phụ trách.
 - Nhãn "đúng" là `group_id` suy luận từ tên tệp, và cùng phiên không chắc đã gần trùng khi nhìn bằng mắt. Vì vậy, số "gộp sai" ở trên là cận trên. Con số được kiểm bằng mắt nằm ở bước 5 (`evidence/pairs.csv`).
 - Dev chỉ có 53 cặp cùng phiên, nên chênh lệch F1 giữa các ngưỡng gần nhau (ví dụ 0.08 và 0.15) nằm trong mức nhiễu.
 
-**Bước chạy lại khi demo:** `python scripts/03_group.py`. Nếu `work/embeddings.npy` đã có thì script chạy dưới 10 giây và in lại bảng thử ngưỡng cùng kết quả pool.
+**Bước chạy lại khi demo:** `python scripts/03_group.py` trên máy đã có `work/embeddings.npy` của lần chạy gốc. Script chạy dưới 10 giây và in lại bảng thử ngưỡng cùng kết quả pool. Trên máy không có tệp này, xem lưu ý ở trên trước khi chạy.
 
 ### Đối chứng và kết quả
 
-[Nêu đối chứng, điều kiện so sánh, bảng kết quả, đơn vị đếm và đường dẫn tới bằng chứng. Ghi tử số và mẫu số với các tỷ lệ.]
+**Đối chứng và đề xuất.** Cả hai cách đếm dùng cùng 241 ảnh `pool`, cùng nhãn điều kiện (`work/image_conditions.csv`) và cùng chỉ tiêu (`evidence/quota.csv`).
+
+- **Đối chứng:** đếm ảnh.
+- **Đề xuất:** đếm cảnh, mỗi phiên thu (`group_id`) trong một ô tính 1 cảnh.
+- **Đối chiếu thêm:** đếm cụm CLIP ở ngưỡng 0.15. Cách này không dùng để kết luận, xem mục Cài đặt và Phân tích lỗi.
+
+Số thiếu của một ô là `max(0, chỉ tiêu − số đếm được)`. Đơn vị tổng là lượt cảnh-ô.
+
+| Chỉ số | Đếm ảnh | Đếm phiên thu | Đếm cụm CLIP |
+| --- | ---: | ---: | ---: |
+| Đơn vị trong pool | 241 ảnh | 139 phiên | 97 cụm |
+| Tổng thiếu (trên 56 chỉ tiêu) | 25/56 | 26/56 | 26/56 |
+| Số ô còn thiếu | 8/14 | 9/14 | 9/14 |
+
+**Kết luận.**
+
+- Số đơn vị giảm từ 241 ảnh xuống 139 phiên (139/241 = 58%).
+- Giả thuyết chỉ được ủng hộ **rất yếu**: số thiếu tăng từ 25 lên 26. Khác biệt duy nhất là ô `ngay_tuyet`, có 5 ảnh nhưng chỉ từ 4 phiên (chỉ tiêu 5).
+- Lý do: các ô đông ảnh vẫn vượt xa chỉ tiêu sau khi gộp, còn phần lớn ô thiếu thì không có ảnh nào hoặc có rất ít.
+- Đếm theo cụm CLIP cho cùng tổng thiếu 26, nhưng điều này không chứng tỏ cụm đúng. Số đếm từng ô khác xa nhau, ví dụ `dem_quang` có 55 phiên nhưng chỉ 28 cụm.
+- Kết quả phụ thuộc vào chỉ tiêu và cách gán nhãn. Xem bảng kịch bản ở cuối phần kế hoạch thu bù.
+
+**Bằng chứng.** `evidence/observations.csv`, `evidence/quota.csv`, `evidence/pairs.csv`, `work/clusters.csv`. Chạy `python scripts/05_results.py` để in bảng từng ô của cả ba cách đếm. Kết quả kiểm cặp nằm ở mục Phân tích lỗi.
 
 #### Kế hoạch thu bù (bước 7)
 
@@ -316,8 +352,6 @@ Các ảnh trong bảng này là những ca đã biết, chưa phải kết qu�
 
 ### Phân tích lỗi và bước tiếp theo
 
-> **Trạng thái nhãn.** Nguyễn Khải Hưng (Người 5) và Bùi Sỹ Tùng (Người 4) đã xem lại và xác nhận cột `near_duplicate`. Hiện có một bộ nhãn chung, chưa có hai lần chấm độc lập để đếm số cặp bất đồng.
-
 **Cách kiểm.** `python scripts/04_review.py` lấy mẫu 106 cặp trong pool với seed 16, xáo thứ tự và tạo trang chấm `work/review.html`. Trang này không hiện mã phiên và không hiện CLIP có gộp hay không. Hai ảnh là gần trùng khi chụp cùng một chỗ, gần như cùng lúc và thấy cùng vật cố định (nhà, biển báo, ngã tư). Chỉ giống xe, trời tối hoặc kiểu đường thì không tính. Không chắc thì ghi `false` kèm ghi chú.
 
 **Kết quả** (`evidence/pairs.csv`; nhãn và ghi chú từng cặp ở `work/review_labels_nguoi4.csv`):
@@ -341,16 +375,36 @@ Các ảnh trong bảng này là những ca đã biết, chưa phải kết qu�
 
 - **Phiên thu không phải là một cảnh.** Cả 70/70 cặp cùng phiên đã kiểm đều ở chỗ khác nhau. Phiên `c4dbd719` (`img-0073` đêm, `img-0074` ngày) và `fe1d74f0` (`img-0167` ngày, `img-0168` đêm) còn có cả ảnh ngày lẫn ảnh đêm. Nhận định "ảnh cùng phiên chung điều kiện ánh sáng" ở mục Dữ liệu vì vậy không đúng với mọi phiên. Đếm theo phiên có thể làm số cảnh thấp hơn thực tế, nên `scene_basis` phải là `estimate`.
 - **Dữ liệu gần như không có ảnh gần trùng để phát hiện.** Bản 100K chỉ có một khung hình cho mỗi video. Kết quả 0/106 phù hợp với điều này, và chưa đủ để nói CLIP kém trên dữ liệu có ảnh gần trùng thật.
-- **Cách chấm.** Mới có một bộ nhãn chung, do Nguyễn Khải Hưng và Bùi Sỹ Tùng xem lại và xác nhận. Trong 106 cặp có 36 cặp khó: 6 cặp ranh giới, 9 cặp cùng xe và cùng kiểu đường, 21 cặp quá tối nên khó thấy vật cố định.
+- **Cách chấm.** Bùi Sỹ Tùng (Người 4) và Nguyễn Khải Hưng (Người 5) cùng chấm, nên chỉ có một bộ nhãn chung, không phải hai lần chấm độc lập. Trong 106 cặp có 36 cặp khó: 6 cặp ranh giới, 9 cặp cùng xe và cùng kiểu đường, 21 cặp quá tối nên khó thấy vật cố định.
 - **Cặp ranh giới.** Nếu nới định nghĩa thành "cùng tuyến đường, cùng lúc", 6 cặp ưu tiên 1 có thể đổi sang gần trùng: 5 cặp nhóm A (24, 68, 69, 90, 101) và 1 cặp nhóm C (41). Khi đó gộp sai là 81/86 và có 1/20 ca bỏ sót. Ca demo không bị ảnh hưởng.
 
 **Bước tiếp theo.**
 
-1. Người 5 chấm độc lập bằng `python scripts/04_review.py` (không có gợi ý), rồi đếm cặp bất đồng bằng `--compare`.
+1. Nhờ một người chưa xem nhãn chấm độc lập bằng `python scripts/04_review.py` (không có gợi ý), rồi đếm cặp bất đồng bằng `--compare`.
 2. Chạy lại `--apply` với tệp nhãn đã thống nhất để cập nhật `evidence/pairs.csv` và bảng trên.
 3. Thử lại trên dữ liệu có nhiều khung hình của cùng video (ví dụ BDD100K MOT), nơi có ảnh gần trùng thật, để đo được recall.
 4. Không gộp hai ảnh khác ô điều kiện. Quy tắc này chặn được ca taxi, nhưng không sửa được các cặp khác phố trong cùng ô, như cặp 85.
 
 ### Demo và đóng góp
 
-[Ghi mỗi thành viên làm gì, bước đã demo và lời giải thích một ca sai. Nếu có thử thách bổ sung, dẫn tới phần minh chứng.]
+**Đóng góp** (tên lấy theo lịch sử commit):
+
+| Vai trò | Thành viên | Phần đã làm |
+| --- | --- | --- |
+| Người 1: Dữ liệu và quyền | Bùi Thanh Tân | `scripts/01_sample.py`, `data_manifest.csv`, mục Dữ liệu và quyền sử dụng |
+| Người 2: Điều kiện và chỉ tiêu | TDHung | `work/image_conditions.csv`, `scripts/02_observations.py`, `evidence/quota.csv`, `evidence/observations.csv`, kế hoạch thu bù |
+| Người 3: Gộp bằng CLIP | Dương Trí Dũng | `scripts/03_group.py`, `work/clusters.csv`, `work/threshold_dev.csv`, mục Cài đặt và chạy lại |
+| Người 4: Kiểm cặp và phân tích lỗi | Bùi Sỹ Tùng | `scripts/04_review.py`, `evidence/pairs.csv`, mục Phân tích lỗi |
+| Người 5: Kết quả và tổng hợp | Nguyễn Khải Hưng | `scripts/05_results.py`, `submission.json`, mục Vấn đề, Đối chứng và kết quả, Demo, ghép README, cùng Người 4 chấm cặp |
+
+**Thứ tự demo.**
+
+1. `python scripts/02_observations.py`: bảng thiếu theo ảnh và theo phiên.
+2. `python scripts/05_results.py`: so ba cách đếm và kiểm tra tính nhất quán của các tệp.
+3. `python scripts/04_review.py`: mở `work/review.html` và chỉ ra ca gộp sai.
+
+Không chạy `03_group.py` khi demo trên máy khác máy Người 3, vì nó ghi đè `work/clusters.csv` (xem mục Cài đặt).
+
+**Ca sai để giải thích:** ca gộp sai `img-0017` và `img-0099` ở mục Phân tích lỗi.
+
+**Bước đã demo:** [CẦN ĐIỀN: bước nào đã demo, ai trình bày]

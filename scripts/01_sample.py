@@ -1,7 +1,7 @@
 """Bước 1 (Người 1): lấy mẫu từ BDD100K 100K val và tạo data_manifest.csv.
 
 Chạy từ thư mục gốc của bài:
-    python D/scripts/01_sample.py --src D:/archive
+    python scripts/01_sample.py --src D:/archive
 
 Đơn vị gom nhóm: mỗi ảnh BDD100K 100K là 1 khung hình của 1 video 40 giây.
 Ảnh có cùng tiền tố tên tệp (8 ký tự hex đầu, ví dụ "bcaf73c1-...") có chung
